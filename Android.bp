@@ -1,0 +1,43 @@
+android_app {
+    name: "PocketMode",
+
+    srcs: ["src/**/*.java", "src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    platform_apis: true,
+    system_ext_specific: true,
+    certificate: "platform",
+    privileged: true,
+    required: ["privapp-permissions-pocketmode"],
+
+    static_libs: [
+        "kotlin-stdlib",
+        "androidx.preference_preference",
+        "SettingsLib",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material_material",
+        "androidx.compose.ui_ui",
+        "androidx.compose.material3_material3",
+        "androidx.activity_activity-compose",
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+        "androidx.core_core",
+    ],
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard.flags"],
+        shrink_resources: true,
+    },
+
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-pocketmode",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-pocketmode.xml",
+    filename_from_src: true,
+}

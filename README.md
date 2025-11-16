@@ -15,7 +15,4 @@ Define two line in device tree source `device.mk`
 PRODUCT_PACKAGES += \
     PocketMode
     ...
-PRODUCT_COPY_FILES += \
-     $(LOCAL_PATH)/pocket/privapp-permissions-pocketmode.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-pocketmode.xml
 ```
-And add to this repo into `pocket` folder.
